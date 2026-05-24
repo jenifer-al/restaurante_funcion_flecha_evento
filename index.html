@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>RESTAURANTE CON FUNCIÓN FLECHA Y EVENTO</title>
+</head>
+<!-- Se cambió container y w-4/5 por min-h-screen y p-4 para que el degradado cubra todo sin cortes -->
+<body class="min-h-screen bg-linear-to-r from-orange-300 to-yellow-100 font-sans p-4">
+
+    <!-- CONTENEDOR CENTRAL: Mantiene el diseño controlado y elegante en pantallas grandes -->
+    <div class="max-w-7xl mx-auto w-full">
+
+        <!-- HEADER RESPONSIVO: Ambos logos visibles en línea desde los 320px -->
+        <header class="mx-auto mt-2 flex flex-row items-center justify-between gap-2 border-4 border-dashed rounded-3xl border-orange-500 bg-white/40 p-2 sm:p-3 md:p-4 md:gap-12">
+            <!-- Primer logo: Redimensionado a un tamaño mucho más grande en todas las pantallas -->
+            <img class="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 object-contain rounded-xl transition-all duration-300 transform hover:scale-105" src="imagenes/cheff.png" alt="imagen de un gorro de cheff"/>
+            
+            <!-- Título: Centrado y con texto fluido adaptado al espacio compacto -->
+            <h1 class="text-center font-bold text-orange-600 text-xs xs:text-sm sm:text-lg md:text-2xl lg:text-3xl flex-1 px-1 leading-tight"> 
+                RESTAURANTE CON FUNCIÓN FLECHA Y EVENTO
+            </h1>
+            
+            <!-- Segundo logo: Redimensionado a un tamaño mucho más grande en todas las pantallas -->
+            <img class="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 object-contain rounded-xl transition-all duration-300 transform hover:scale-105" src="imagenes/cheff.png" alt="imagen de un gorro de cheff"/>   
+        </header>
+
+        <main class="mt-6">
+            <!-- DETAILS (INSTRUCCIONES) RESPONSIVAS -->
+            <details class="mb-8 bg-linear-to-r from-orange-200 to-yellow-50 rounded-2xl border border-orange-400/30 overflow-hidden">
+                <summary class="bg-linear-to-r from-orange-500 to-orange-400 text-white font-bold p-3 cursor-pointer select-none hover:from-orange-600">
+                    4.6. Restaurante
+                </summary>
+                <p class="p-4 text-orange-900 leading-relaxed text-sm md:text-base">
+                    Crea un programa para un restaurante donde tienen tres platos (carne, pasta "con gluten" y risotto "con lactosa").<br><br>
+                    El programa debe pedir el plato que quiere el usuario/a, pero también debe pedir si éste/a tiene ninguna preferencia o intolerancia (vegano, intolerancia al gluten o intolerancia a la lactosa).<br><br>
+                    Si la persona pide un plato que puede comer muestra por pantalla el mensaje <span class="font-semibold text-orange-700">"perfecto, pedido correcto"</span> si no, se mostrará el mensaje <span class="font-semibold text-red-600">"Usted no puede comer este plato"</span>.<br><br>
+                    Para preguntar si está marcado un checkmark se utiliza: <code>document.getElementById("vegano").checked;</code> El resultado será true si está marcado o false si no lo está.
+                </p>
+            </details>
+
+            <!-- FORMULARIO DE ENTRADA RESPONSIVO: Sin márgenes fijos desproporcionados -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 border-2 w-full mx-auto sm:max-w-md md:max-w-lg lg:max-w-full p-4 rounded-2xl border-orange-600 bg-orange-400 shadow-md">
+                
+                <!-- Selector de Platos -->
+                <div class="w-full lg:w-auto flex flex-col items-center gap-1">
+                    <select class="w-full sm:w-auto border-2 text-sm rounded-2xl border-orange-700 bg-orange-200 text-center text-orange-600 border-solid font-bold p-2 focus:outline-hidden" id="platos" name="platos">
+                        <option value="carne">carne</option>
+                        <option value="pasta">pasta</option>
+                        <option value="risotto">risotto</option>
+                    </select>
+                </div>
+
+                <!-- Opciones Checkbox envueltas limpiamente para control de flujo en móvil -->
+                <div class="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4 w-full lg:w-auto text-sm md:text-base">
+                    <div class="flex items-center gap-2 bg-orange-500/40 px-3 py-1.5 rounded-xl border border-orange-300/30">
+                        <input type="checkbox" id="vegano" name="vegano" class="w-4 h-4 accent-orange-600">
+                        <label for="vegano" class="text-white font-medium cursor-pointer">Vegano</label>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-orange-500/40 px-3 py-1.5 rounded-xl border border-orange-300/30">
+                        <input type="checkbox" id="intolerante_lactosa" name="lactosa" class="w-4 h-4 accent-orange-600">
+                        <label for="intolerante_lactosa" class="text-white font-medium cursor-pointer">Sin Lactosa</label>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-orange-500/40 px-3 py-1.5 rounded-xl border border-orange-300/30">
+                        <input type="checkbox" id="intolerante_gluten" name="gluten" class="w-4 h-4 accent-orange-600">
+                        <label for="intolerante_gluten" class="text-white font-medium cursor-pointer">Sin Gluten</label>
+                    </div>
+                </div>
+
+                <!-- Botón Estrecho en Móvil (w-max) y adaptativo a pantallas superiores -->
+                <button id="dieta" class="w-max mx-auto lg:w-auto border-2 rounded-xl border-white bg-transparent text-white font-extrabold cursor-pointer text-xs px-4 py-1.5 sm:text-base sm:px-5 sm:py-2 transition-all duration-300 hover:bg-green-600 hover:border-green-600 hover:shadow-lg hover:shadow-green-300/50" type="button">
+                    CALCULAR
+                </button>
+
+                <!-- Zona de Resultado -->
+                <p class="text-white font-bold text-center lg:text-left min-h-[1.5rem] px-2 text-sm md:text-base" id="resultado"></p>
+            </div>    
+
+            <!-- IMAGEN INFERIOR RESPONSIVA: Modificada para un impacto visual mucho mayor en todas las resoluciones -->
+            <div class="flex justify-center mt-12 md:mt-16">
+                <img class="w-full max-w-[300px] sm:max-w-sm md:max-w-xl h-auto drop-shadow-2xl transition-all duration-300 transform hover:scale-102" src="imagenes/cheffs.png" alt="imagen de cheffs"/>
+            </div>
+
+        </main>          
+    </div>
+
+    <script src="js/platos.js"></script>
+</body>
+</html>
